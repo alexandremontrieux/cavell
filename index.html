@@ -48,6 +48,7 @@ header.nav{position:fixed;top:30px;left:0;right:0;z-index:50;pointer-events:none
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 75% 40%,#2a3d3f 0%,var(--dark) 60%);color:#fff;min-height:640px;padding:170px 0 110px}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center;z-index:2}
+.wink{font-size:14px;color:#c8d0cd;margin:0 0 18px}.wink a{color:var(--yellow);text-decoration:none;border-bottom:1px solid rgba(228,226,60,.5)}
 .kick{display:inline-flex;align-items:baseline;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:22px}
 .kick .dia{width:9px;height:9px}
 h1,h2,h3{margin:0;font-weight:300}
@@ -180,7 +181,7 @@ var C={
 en:{
  title:"Alexandre Montrieux · Go-to-Market & Customer Success",
  nav:["The fit","Experience","AI first","Healthcare","How I work"], cta:"Let's talk",
- pillb:"SPONTANEOUS APPLICATION", pill:"Go-to-Market & Customer Success at Cavell",
+ pillb:"SPONTANEOUS APPLICATION", wink:"Does this layout look familiar? It's inspired by", pill:"Go-to-Market & Customer Success at Cavell",
  h1:"Giving care providers their time back.",
  sub:"I led go-to-market at Scribewave, a Belgian AI transcription startup, for six months, alongside three years of data & AI consulting at AE. Since 2026 I have also been studying healthcare management. I would like to help Cavell reach more GPs, nurses and hospitals, and make sure each of them gets real time back.",
  cta2:"See the fit",
@@ -258,7 +259,7 @@ en:{
 nl:{
  title:"Alexandre Montrieux · Go-to-Market & Customer Success",
  nav:["De match","Ervaring","AI first","Zorg","Hoe ik werk"], cta:"Laten we praten",
- pillb:"SPONTANE SOLLICITATIE", pill:"Go-to-Market & Customer Success bij Cavell",
+ pillb:"SPONTANE SOLLICITATIE", wink:"Komt deze lay-out bekend voor? Ze is geïnspireerd op", pill:"Go-to-Market & Customer Success bij Cavell",
  h1:"Zorgverleners hun tijd teruggeven.",
  sub:"Ik leidde zes maanden de go-to-market van Scribewave, een Belgische AI-startup in transcriptie, naast drie jaar data- & AI-consulting bij AE. Sinds 2026 studeer ik ook zorgmanagement. Ik wil Cavell helpen om meer huisartsen, verpleegkundigen en ziekenhuizen te bereiken, en ervoor zorgen dat elk van hen echt tijd terugwint.",
  cta2:"Bekijk de match",
@@ -336,7 +337,7 @@ nl:{
 fr:{
  title:"Alexandre Montrieux · Go-to-Market & Customer Success",
  nav:["L'adéquation","Expérience","AI first","Santé","Ma façon de travailler"], cta:"Parlons-en",
- pillb:"CANDIDATURE SPONTANÉE", pill:"Go-to-Market & Customer Success chez Cavell",
+ pillb:"CANDIDATURE SPONTANÉE", wink:"Cette mise en page vous dit quelque chose ? Elle est inspirée de", pill:"Go-to-Market & Customer Success chez Cavell",
  h1:"Rendre du temps aux soignants.",
  sub:"J'ai dirigé pendant six mois le go-to-market de Scribewave, une startup belge de transcription par IA, à côté de trois ans de conseil en data & IA chez AE. Depuis 2026, j'étudie aussi le management des soins de santé. J'aimerais aider Cavell à atteindre plus de médecins généralistes, d'infirmiers et d'hôpitaux, et veiller à ce que chacun d'eux gagne vraiment du temps.",
  cta2:"Voir l'adéquation",
@@ -474,7 +475,7 @@ function render(){
  [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",b.dataset.l===S.lang)});
  var h='';
  // hero
- h+='<div class="hero" id="top">'+BLOB+'<div class="wrap"><div><div class="kick"><span class="dia"></span>'+esc(c.pillb)+' · '+esc(c.pill)+'</div><h1>'+esc(c.h1)+'</h1><p class="sub">'+esc(c.sub)+'</p><div class="cta"><a class="btn" href="#fit">'+esc(c.cta2)+'</a><a class="btn w" href="#contact">'+esc(c.cta)+'</a></div></div><div class="portrait"><span class="ring"></span><img src="'+PHOTO+'" alt="Alexandre Montrieux"></div></div></div>';
+ h+='<div class="hero" id="top">'+BLOB+'<div class="wrap"><div><p class="wink">'+esc(c.wink)+' <a href="https://cavell.ai" target="_blank" rel="noopener">cavell.ai</a> 😉</p><div class="kick"><span class="dia"></span>'+esc(c.pillb)+' · '+esc(c.pill)+'</div><h1>'+esc(c.h1)+'</h1><p class="sub">'+esc(c.sub)+'</p><div class="cta"><a class="btn" href="#fit">'+esc(c.cta2)+'</a><a class="btn w" href="#contact">'+esc(c.cta)+'</a></div></div><div class="portrait"><span class="ring"></span><img src="'+PHOTO+'" alt="Alexandre Montrieux"></div></div></div>';
  // logos + banner
  h+='<div class="logos"><div class="wrap"><small>'+esc(x.logos)+'</small>'+["Scribewave","AE","KU Leuven","Vlerick"].map(function(l){return '<span class="l">'+l+'</span>'}).join("")+'</div></div>';
  
