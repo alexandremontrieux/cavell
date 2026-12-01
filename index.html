@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexandre Montrieux · Go-to-Market & Customer Success</title>
+<meta name="description" content="Alexandre Montrieux, spontaneous application for Go-to-Market & Customer Success at Cavell.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Instrument+Sans:wght@400;500;600&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#101718; --dark:#142123; --dark2:#1d2d2f; --nav:#131d1f; --beige:#e1dbc7; --beige2:#ebe6d6; --line:#1a1a1a;
+ --yellow:#e4e23c; --muted:#4d544f; --mutedd:#aeb8b4;
+ --serif:"Newsreader",Georgia,"Times New Roman",serif;
+ --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --caps:"Archivo","Arial Black",ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--beige);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.dia{display:inline-block;width:14px;height:14px;background:var(--yellow);transform:rotate(45deg);border-radius:2px;flex:none}
+
+/* nav */
+header.nav{position:fixed;top:30px;left:0;right:0;z-index:50;pointer-events:none}
+.navin{pointer-events:auto;width:max-content;max-width:calc(100% - 260px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--nav);border-radius:30px;padding:8px 10px 8px 18px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-weight:500;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.brand .dia{width:13px;height:13px}
+.links{display:flex;gap:20px;font-size:14.5px;font-weight:500}
+.links a{text-decoration:none;white-space:nowrap}
+.links a:hover,.links a.on{color:var(--yellow)}
+.navr{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;padding:10px 18px;border-radius:999px;text-decoration:none;border:1.5px solid #fff;color:#fff;white-space:nowrap;transition:background .15s,color .15s}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn.w{background:#fff;color:var(--ink)}
+.btn.w:hover{background:var(--yellow);border-color:var(--yellow)}
+.btn.k{border-color:var(--ink);color:var(--ink)}
+.btn.k:hover{background:var(--ink);color:#fff}
+.lang{position:fixed;top:38px;right:28px;z-index:51;display:flex;gap:2px;background:var(--nav);border-radius:999px;padding:4px}
+.lang button{font-size:12.5px;font-weight:600;letter-spacing:.04em;color:#fff;padding:7px 9px;border-radius:999px}
+.lang button[aria-pressed="true"]{background:var(--yellow);color:var(--ink)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 75% 40%,#2a3d3f 0%,var(--dark) 60%);color:#fff;min-height:640px;padding:170px 0 110px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center;z-index:2}
+.kick{display:inline-flex;align-items:baseline;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:22px}
+.kick .dia{width:9px;height:9px}
+h1,h2,h3{margin:0;font-weight:300}
+h1{font-family:var(--serif);font-size:clamp(42px,5.4vw,68px);line-height:1.04;letter-spacing:-.01em;max-width:15ch}
+.hero p.sub{font-size:17px;max-width:560px;margin:26px 0 30px;color:#e9ecea}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.portrait{position:relative;justify-self:center;width:min(340px,80%);aspect-ratio:1}
+.portrait img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;filter:saturate(.95);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.portrait .ring{position:absolute;inset:-14px;border:1.5px solid rgba(228,226,60,.5);border-radius:50%}
+.blob{position:absolute;right:-90px;bottom:-110px;width:420px;height:340px;z-index:1;opacity:.95}
+.blob2{position:absolute;right:-150px;bottom:-60px;width:300px;height:300px;z-index:1;opacity:.55}
+
+/* logos */
+.logos{padding:44px 0 10px}
+.logos .wrap{display:flex;align-items:center;gap:36px;flex-wrap:wrap;justify-content:center}
+.logos small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.logos span.l{font-family:var(--serif);font-size:24px;color:#2a302d;opacity:.8}
+
+/* banner */
+.banner{margin:34px auto 0;max-width:900px;background:var(--beige2);border-radius:22px;padding:22px 30px;display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.banner b{font-family:var(--serif);font-weight:400;font-size:21px}
+.banner p{margin:2px 0 0;color:var(--muted)}
+.banner a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--yellow);padding-bottom:2px}
+
+section{padding:100px 0}
+.eyebrow{font-family:var(--caps);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow .dia{width:9px;height:9px}
+h2{font-family:var(--serif);font-size:clamp(36px,4.2vw,52px);line-height:1.05;letter-spacing:-.01em}
+.lead{font-size:17px;color:var(--muted);margin:18px 0 0;max-width:640px}
+
+/* fit feature blocks */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 40px;margin-top:56px}
+.feat{border-top:1.5px solid var(--line);padding-top:22px;display:flex;flex-direction:column}
+.feat .tag{font-family:var(--caps);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.feat .tag .dia{width:8px;height:8px}
+.feat h3{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.15;margin:14px 0 10px}
+.feat p{margin:0;color:var(--muted)}
+.feat .tog{margin-top:16px;font-weight:600;font-size:14.5px;display:inline-flex;gap:8px;align-items:center;align-self:flex-start;border-bottom:2px solid var(--yellow);padding-bottom:2px}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.detail>div{overflow:hidden}
+.open .detail{grid-template-rows:1fr}
+.detail p{color:var(--ink)!important;padding-top:14px}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.src span{font-size:12.5px;border:1px solid #9b9786;border-radius:999px;padding:3px 11px;color:var(--muted)}
+
+/* stats */
+.stats{background:var(--dark);color:#fff;padding:80px 0}
+.stats .row{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}
+.stats .eyebrow{color:var(--yellow)}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,84px);line-height:1;color:var(--yellow)}
+.stat span{display:block;margin-top:12px;color:#dfe4e2;max-width:28ch}
+
+/* culture style two-column */
+.cult{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:60px}
+.cult .left h2{font-size:clamp(36px,3.6vw,46px)}
+.cult .left .lead{font-size:16px}
+.vtabs{display:flex;flex-direction:column;gap:4px;margin-top:30px}
+.vtabs button{display:flex;align-items:center;gap:10px;padding:9px 0;font-weight:500;color:var(--muted)}
+.vtabs button .dia{width:9px;height:9px;opacity:0}
+.vtabs button[aria-selected="true"]{color:var(--ink)}
+.vtabs button[aria-selected="true"] .dia{opacity:1}
+.role{font-family:var(--serif);font-size:26px;line-height:1.2}
+.rolem{font-weight:600;margin-top:8px}
+.intro{color:var(--muted);margin:10px 0 0}
+.list{margin-top:26px}
+.item{padding:28px 0;border-bottom:1.5px solid var(--line)}
+.item:first-child{border-top:1.5px solid var(--line)}
+.list.plain .item:first-child{border-top:0;padding-top:0}
+.item h4{margin:0 0 14px;font-family:var(--caps);font-weight:800;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.item p{margin:0;max-width:760px}
+.sub2{font-family:var(--serif);font-size:30px;margin:54px 0 6px}
+
+/* ai dark cards */
+.dark{background:var(--dark);color:#fff}
+.dark .lead{color:#c8d0cd}
+.ai{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
+.aic{background:var(--dark2);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;border:1px solid #2b3d40}
+.badge{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--yellow);color:var(--ink)}
+.badge.o{background:none;border:1px solid var(--yellow);color:var(--yellow)}
+.aic h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin:18px 0 10px}
+.aic p{margin:0;color:#c8d0cd;font-size:15.5px}
+.aic .tog{margin-top:auto;padding-top:18px;font-weight:600;font-size:14px;color:var(--yellow);display:flex;gap:6px}
+.aic .detail p{color:#fff!important;font-size:15px}
+
+/* edu */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+.educ{background:var(--beige2);border-radius:20px;padding:30px}
+.educ .yr{font-family:var(--caps);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.educ h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin:14px 0 8px}
+.educ p{margin:0;color:var(--muted)}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.langs span{border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px}
+.langs em{font-style:normal;color:var(--muted)}
+
+/* closing cta */
+.close{position:relative;overflow:hidden;background:var(--dark);color:#fff;text-align:center;padding:110px 0}
+.close h2{max-width:18ch;margin:0 auto}
+.close .lead{color:#c8d0cd;margin:18px auto 34px}
+.close .cta{justify-content:center}
+.close .blob{right:-140px;bottom:-170px;opacity:.9}
+
+footer{background:var(--nav);color:#c8d0cd;padding:60px 0 50px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer h5{margin:0 0 14px;font-family:var(--caps);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+footer a{text-decoration:none}footer a:hover{color:var(--yellow)}
+footer ul{list-style:none;margin:0;padding:0;line-height:2}
+footer .brand{margin-bottom:14px}
+.fnote{border-top:1px solid #2b3d40;margin-top:40px;padding-top:22px;font-size:13px;color:#8e9a96}
+
+@media (max-width:1120px){.links{display:none}.navin{max-width:520px}}
+@media (max-width:980px){.hero .wrap,.cult{grid-template-columns:1fr}.cult{gap:20px}.portrait{width:240px;order:-1;justify-self:start}.grid,.ai{grid-template-columns:1fr 1fr}.edu,.stats .row{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.wrap{padding:0 20px}header.nav{top:14px}.navin{margin:0 14px;padding-left:16px}.navr .btn:not(.w){display:none}.lang{top:auto;bottom:16px;right:16px}.grid,.ai{grid-template-columns:1fr}section{padding:70px 0}.hero{padding-top:120px}.blob{width:260px;height:220px}.fgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header.nav,.lang,.tog,.vtabs,.cta,.banner a{display:none!important}.detail{grid-template-rows:1fr!important}section{padding:34px 0}.hero{min-height:0;padding:40px 0}.feat,.item,.aic,.educ,.panel{break-inside:avoid}.close{padding:40px 0}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="navin">
+ <a class="brand" href="#top"><span class="dia" aria-hidden="true"></span>alexandre</a>
+ <nav class="links" id="links" aria-label="Sections"></nav>
+ <div class="navr"><a class="btn w" href="#contact" id="navcta"></a></div>
+</div></header>
+<div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="nl">NL</button><button data-l="fr">FR</button></div>
+<main id="app"></main>
+<footer id="footer"></footer>
+<script>
+var PHOTO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAFoAWgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAo7UUUAFFIGBqN5441yzYGcUAS0maxtV8TaNolmbnU7+G1UAsPOkVM/maxF+KfgeSB3TxHp++NQxj85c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";
+var MAIL="alexandre.montrieux@gmail.com", TEL="+32 471 423 752", LI="https://www.linkedin.com/in/alexandre-montrieux";
+var C={
+en:{
+ title:"Alexandre Montrieux · Go-to-Market & Customer Success",
+ nav:["The fit","Experience","AI first","Healthcare","How I work"], cta:"Let's talk",
+ pillb:"SPONTANEOUS APPLICATION", pill:"Go-to-Market & Customer Success at Cavell",
+ h1:"Giving care providers their time back.",
+ sub:"I led go-to-market at Scribewave, a Belgian AI transcription startup, for six months, alongside three years of data & AI consulting at AE. Since 2026 I have also been studying healthcare management. I would like to help Cavell reach more GPs, nurses and hospitals, and make sure each of them gets real time back.",
+ cta2:"See the fit",
+ tiles:["Go-to-market","Customer success","Healthcare"], base:"Data & AI background",
+ strip:"Belgium · Dutch native · English fluent · French in progress",
+ more:"Show the evidence", hint:"Click a card to see the evidence behind it.",
+ fit:{eye:"The fit", h:"What the role would ask, and where I have done it.", lead:"There is no open vacancy, so I made my own list of what a go-to-market and customer success role at Cavell would need. Each card puts my experience behind one of those needs.",
+  cards:[
+  {tag:"Same category",h:"I have sold AI transcription before",p:"At Scribewave I led go-to-market for an AI transcription product for six months.",d:"I did the prospecting, cold outreach, demos and follow-up myself, and kept calling and emailing until I reached the person who owned the problem. I also built the automation behind it, with ICP-driven prospecting, email drafting and follow-up, all linked to the CRM. Software that listens and writes things down for you is a product I have already explained many times.",s:["Scribewave"]},
+  {tag:"Customer success",h:"Making sure every provider keeps using it",p:"At Scribewave I checked in with customers and followed up on their satisfaction. At AE, client work is what I do every day.",d:"A GP practice, a nursing team and a hospital like UZ Gent each adopt Cavell in their own way. In a hospital, success also depends on the IT team and the integration with the EHR. In my AE engagements I work between business and IT teams: I turn needs into clear requirements and manage the stakeholders on both sides. I put a lot of weight on a personal connection with the client, because it builds openness and trust.",s:["Scribewave","AE"]},
+  {tag:"Stakeholders",h:"From operational teams to the executive committee",p:"I am used to talking with executives, IT and operational teams, sometimes on the same day.",d:"I co-organised a roundtable for 20 high-priority prospects on developing and executing an AI strategy. In the management team of AE's Data & AI hive I translate direction from higher management to my own team. My first engagement in a care context was a data platform and reporting environment for Hospital Logistics.",s:["AE roundtable","Hive management","Hospital Logistics"]},
+  {tag:"Trust in tech",h:"Selling AI that has to earn trust",p:"I did presales at AE and demos at Scribewave. In both cases the buyer had to trust the technology first.",d:"At AE I led the set-up of a new data & AI strategy offering and pitched it to prospects and internal stakeholders, adjusting the message based on their reactions. It is now sold across multiple engagements. I spoke on AE's podcast about Responsible AI, implemented an ISO-based quality system at Academics For Companies and work in compliance-heavy settings such as AG Insurance. Explaining ISO 27001, GDPR and the EU AI Act in plain words to a GP or a hospital CIO is a conversation I would enjoy.",s:["AE","AE podcast","AFC","AG Insurance"]},
+  {tag:"Feedback loop",h:"Bringing what users say back to the product team",p:"I regularly sparred with Scribewave's founder about how the market reacted and what that meant for us.",d:"We discussed which messages worked and where new opportunities were showing up. I learned to finish the operational work and still make time for improvements to the go-to-market engine. With users as different as GPs, nurses and hospital specialists, that loop matters.",s:["Scribewave"]},
+  {tag:"Healthcare",h:"Learning healthcare from close by",p:"I study healthcare management and my partner is a doctor.",d:"In 2026 I started the master in Management and Policy in Healthcare at KU Leuven, alongside my job. My partner is a doctor, so I hear a lot at home about the daily pressure on care teams. I have not sold into healthcare yet.",s:["KU Leuven"]}
+ ]},
+ exp:{eye:"Experience", h:"Where I learned it.", lead:"Pick a chapter and open the lines that interest you.",
+  tabs:[
+  {t:"Scribewave",h:"Scribewave",role:"Go-to-Market Lead (freelance) · Dec 2025 to May 2026",intro:"Belgian AI transcription startup. Six months leading go-to-market, alongside my job at AE.",items:[
+   ["Built an AI-first GTM engine","Automated ICP-driven prospecting, drafting and following up on emails, and integrated the communication flow with our CRM system."],
+   ["Presentations and demos","Presented and demoed the product to individual prospects and to groups of prospects."],
+   ["Cold outreach to the right stakeholder","Cold-emailed and called companies to reach the person inside the organisation who owned the problem."],
+   ["Customer follow-up","Set up demos, sent reminders and checked in with customers on how satisfied they were."],
+   ["Strategic sparring with the founder","Regular sessions on how the market was reacting to certain messages, what this could imply for Scribewave and where opportunities might be."],
+   ["What it did for me","I found this agile and hands-on way of working very interesting and energising. It is the main reason I am reaching out to a young company like Cavell."]]},
+  {t:"AE · presales & clients",h:"AE",role:"Consultant Data & AI · Sep 2023 to now",intro:"Belgian data & AI consultancy. Strategy and analysis roles for clients, with a growing share of presales and client contact.",items:[
+   ["A new client offering, from idea to sold","Led the set-up of AE's data & AI strategy offering. I pitched it to prospects and to internal stakeholders to test and adjust the message. It is now successfully sold across multiple engagements."],
+   ["Roundtable for 20 high-priority prospects","Co-organised a roundtable event on developing and executing an AI strategy within an organisation."],
+   ["Company podcast on Responsible AI","Took part in AE's company podcast, on the topic of Responsible AI."],
+   ["Connecting personally with clients","In every engagement I put a lot of emphasis on connecting personally with the client. It builds openness and credibility."],
+   ["Client engagements","AI analyst, AI strategist, data governance assessor and process analyst for clients including AG Insurance, INEOS, Jan De Nul, D'Ieteren, COPRO and Hospital Logistics."]]},
+  {t:"AE · hive management",h:"AE Data & AI hive",role:"Learning & Development and Bench Manager · management team · Sep 2025 to now",intro:"More than a year in active management of a branch of 60 people, where I coordinate knowledge innovation and manage bench capacity.",items:[
+   ["Working across levels of strategy","Taking strategic direction from higher management and translating it for my own team."],
+   ["Weighing the human impact","Evaluating what a new initiative or strategic decision means for the people involved, and adjusting the communication accordingly."],
+   ["Clear expectations, regular feedback","Communicating expectations to peers, and giving and receiving feedback on a recurring basis."],
+   ["Jumping in","Showing flexibility and stepping in when colleagues need help."]]},
+  {t:"AFC",h:"Academics For Companies",role:"Board member, Technology Manager, Quality Supervisor · 2020 to 2025",intro:"A student-led organisation with a six-figure revenue that connects academia and business.",items:[
+   ["Board of Directors","Three years on the board of the organisation."],
+   ["Technology team","Led the technology team, covering data, GDPR and process optimisation."],
+   ["Quality system","Implemented an ISO-based quality system."]]}
+ ]},
+ ai:{eye:"AI first", h:"I run my own work on AI.", lead:"Personal projects I build to solve my own problems. I am pragmatic and I reach for AI first, and these projects show how.",
+  live:"Built", wip:"In progress", more:"More",
+  cards:[
+  {h:"Apartment search app",p:"Scrapes real-estate websites three times a day and sends me alerts by email.",d:"I built it for my own apartment search, so I no longer have to check the websites myself.",w:0},
+  {h:"Dummy hospital data warehouse",p:"A practice hospital data warehouse to learn healthcare terminology while advancing my technical skills.",d:"By modelling the data I learn how a hospital describes its patients, stays and care activities.",w:1},
+  {h:"Meeting brain",p:"Consolidates and improves the context from all my meeting notes.",d:"Meetings get transcribed, cleaned and filed into a searchable knowledge base. Decisions and action points stay retrievable weeks later. I use the same idea as Cavell every day, for my own meetings.",w:0},
+  {h:"Productivity hub",p:"Collects actions from my meeting notes and other sources on one kanban board, and picks some of them up by itself.",d:"The hub retrieves actions, consolidates them and starts on the ones it can do automatically, such as creating presentations or drafting messages.",w:0}
+ ]},
+ hc:{eye:"Healthcare", h:"Getting close to care.", lead:"Healthcare has interested me for years, but I wanted to build sector-agnostic skills first. Selling into healthcare is new for me, so I am now learning the sector in several ways.",
+  whye:"Motivation", whyh:"Why healthcare", nete:"Network", neth:"Where you can find me",
+  why:[
+   ["Master in healthcare management","Master in Management and Policy in Healthcare at KU Leuven, started in 2026 alongside my job. I want to understand how care is organised, financed and governed."],
+   ["A doctor at home","My partner is a doctor. Our conversations about the operational reality in care are what started this pivot."],
+   ["Hospital Logistics","My first engagement in a care context: a new data platform and reporting environment for a healthcare logistics provider."]],
+  net:[
+   ["Vlerick Alumni Clubs","Currently in conversation to join the steering committee of the Vlerick Healthcare Club."],
+   ["Wintercircus events","Tech and startup events in Ghent."],
+   ["Bits in Bio","Community for people who build software in biotech."]]},
+ how:{eye:"How I work", h:"What it is like to work with me.", lead:"Your values are kindness, ownership, excellence and pragmatism. Pick a trait to see how I work.",
+  chips:[
+   ["Ownership","At Scribewave I took go-to-market from start to finish: the calls, the demos, the follow-up and the automation behind it."],
+   ["Pragmatic","I start with the simplest thing that works and improve it once people use it."],
+   ["Close to people","In my client engagements I put a lot of emphasis on connecting personally with the client, because that builds openness and credibility. That is a big part of why customer success appeals to me."],
+   ["Critical mindset","I question messages, numbers and my own assumptions. The sparring sessions with Scribewave's founder were good practice for that."],
+   ["Big-time team player","I work best in a team. When a colleague needs help, I jump in."],
+   ["Positive mindset","Cold outreach means a lot of emails and calls that go unanswered. I stay positive and keep going."],
+   ["Strong communication","I have co-hosted a roundtable, spoken on a podcast, given demos to groups of prospects and pitched to management. I adapt the message to who is in the room."],
+   ["Takes direct feedback","I prefer direct feedback and I use it. In my management role I give and receive feedback on a recurring basis."]]},
+ edu:{eye:"Education & languages", h:"Background.",
+  items:[["2026 to 2028 · ongoing","Master in Management and Policy in Healthcare","KU Leuven, alongside my job."],["2022 to 2023","Master in Business Analytics & AI","Vlerick Business School."],["2017 to 2022","Master & Bachelor in Business Engineering","KU Leuven. Major Data Science, minor People & Organisations."]],
+  langs:[["Dutch","native"],["English","fluent"],["French","basic, actively improving"]]},
+ con:{eye:"Get in touch", h:"Why wait? Let's start a conversation.", lead:"I know there is no open vacancy. I would still be glad to have a short conversation about where I could help Cavell grow.", li:"LinkedIn"},
+ foot:"December 2026 · A personal application page, not affiliated with Cavell. Made by a human, augmented with AI."
+},
+nl:{
+ title:"Alexandre Montrieux · Go-to-Market & Customer Success",
+ nav:["De match","Ervaring","AI first","Zorg","Hoe ik werk"], cta:"Laten we praten",
+ pillb:"SPONTANE SOLLICITATIE", pill:"Go-to-Market & Customer Success bij Cavell",
+ h1:"Zorgverleners hun tijd teruggeven.",
+ sub:"Ik leidde zes maanden de go-to-market van Scribewave, een Belgische AI-startup in transcriptie, naast drie jaar data- & AI-consulting bij AE. Sinds 2026 studeer ik ook zorgmanagement. Ik wil Cavell helpen om meer huisartsen, verpleegkundigen en ziekenhuizen te bereiken, en ervoor zorgen dat elk van hen echt tijd terugwint.",
+ cta2:"Bekijk de match",
+ tiles:["Go-to-market","Customer success","Zorg"], base:"Achtergrond in data & AI",
+ strip:"België · Nederlands moedertaal · Engels vlot · Frans in opbouw",
+ more:"Toon de onderbouwing", hint:"Klik op een kaart voor de onderbouwing.",
+ fit:{eye:"De match", h:"Wat de rol zou vragen, en waar ik het al deed.", lead:"Er staat geen vacature open, dus maakte ik zelf een lijstje van wat een go-to-market- en customer-successrol bij Cavell nodig heeft. Elke kaart zet mijn ervaring achter een van die noden.",
+  cards:[
+  {tag:"Zelfde categorie",h:"Ik verkocht al eerder AI-transcriptie",p:"Bij Scribewave leidde ik zes maanden de go-to-market van een AI-transcriptieproduct.",d:"Prospectie, cold outreach, demo's en opvolging deed ik zelf, en ik bleef bellen en mailen tot ik de persoon bereikte die eigenaar was van het probleem. Ik bouwde ook de automatisering erachter, met ICP-gedreven prospectie en het opstellen en opvolgen van e-mails, gekoppeld aan het CRM. Software die meeluistert en voor jou neerschrijft, heb ik dus al vaak uitgelegd.",s:["Scribewave"]},
+  {tag:"Customer success",h:"Zorgen dat elke zorgverlener het blijft gebruiken",p:"Bij Scribewave deed ik check-ins bij klanten en volgde ik hun tevredenheid op. Bij AE is klantenwerk mijn dagelijkse job.",d:"Een huisartsenpraktijk, een verpleegkundig team en een ziekenhuis als UZ Gent nemen Cavell elk op hun eigen manier in gebruik. In een ziekenhuis hangt succes ook af van het IT-team en de integratie met het EPD. In mijn opdrachten bij AE werk ik tussen business- en IT-teams: ik vertaal noden naar duidelijke requirements en beheer de stakeholders aan beide kanten. Ik hecht veel belang aan een persoonlijke band met de klant, want dat zorgt voor openheid en vertrouwen.",s:["Scribewave","AE"]},
+  {tag:"Stakeholders",h:"Van de werkvloer tot het directiecomité",p:"Ik ben het gewoon om met directie, IT en operationele teams te praten, soms op dezelfde dag.",d:"Ik organiseerde mee een roundtable voor 20 prioritaire prospecten over het ontwikkelen en uitvoeren van een AI-strategie. In het managementteam van de Data & AI-hive van AE vertaal ik de richting van het hoger management naar mijn eigen team. Mijn eerste opdracht in een zorgcontext was een dataplatform en rapporteringsomgeving voor Hospital Logistics.",s:["AE roundtable","Hive-management","Hospital Logistics"]},
+  {tag:"Vertrouwen",h:"AI verkopen die vertrouwen moet verdienen",p:"Ik deed presales bij AE en demo's bij Scribewave. In beide gevallen moest de koper eerst de technologie vertrouwen.",d:"Bij AE leidde ik de opzet van een nieuw aanbod rond data- & AI-strategie en pitchte ik het bij prospecten en interne stakeholders, en stuurde ik de boodschap bij op basis van hun reacties. Het wordt nu verkocht in meerdere opdrachten. Ik sprak in de podcast van AE over Responsible AI, voerde bij Academics For Companies een kwaliteitssysteem op basis van ISO in en werk in omgevingen waar compliance voorop staat, zoals AG Insurance. ISO 27001, GDPR en de EU AI Act in gewone woorden uitleggen aan een huisarts of een ziekenhuis-CIO, dat gesprek zou ik graag voeren.",s:["AE","AE-podcast","AFC","AG Insurance"]},
+  {tag:"Feedbacklus",h:"Wat gebruikers zeggen terugbrengen naar het productteam",p:"Ik sparde geregeld met de founder van Scribewave over hoe de markt reageerde en wat dat voor ons betekende.",d:"We bespraken welke boodschappen werkten en waar nieuwe opportuniteiten opdoken. Ik leerde het operationele werk afwerken en toch tijd maken voor verbeteringen aan de go-to-market-engine. Met gebruikers die zo verschillen als huisartsen, verpleegkundigen en ziekenhuisspecialisten, is die lus belangrijk.",s:["Scribewave"]},
+  {tag:"Zorg",h:"De zorg van dichtbij leren kennen",p:"Ik studeer zorgmanagement en mijn partner is arts.",d:"In 2026 startte ik naast mijn job de master Management en Beleid in de Gezondheidszorg aan de KU Leuven. Mijn partner is arts, dus ik hoor thuis veel over de dagelijkse druk op zorgteams. Aan de zorgsector verkocht ik nog niet.",s:["KU Leuven"]}
+ ]},
+ exp:{eye:"Ervaring", h:"Waar ik het leerde.", lead:"Kies een hoofdstuk en open de lijnen die je interesseren.",
+  tabs:[
+  {t:"Scribewave",h:"Scribewave",role:"Go-to-Market Lead (freelance) · dec 2025 tot mei 2026",intro:"Belgische AI-startup in transcriptie. Zes maanden go-to-market geleid, naast mijn job bij AE.",items:[
+   ["Een AI-first GTM-engine gebouwd","ICP-gedreven prospectie geautomatiseerd, e-mails opstellen en opvolgen, en de communicatieflow geïntegreerd met ons CRM-systeem."],
+   ["Presentaties en demo's","Het product gepresenteerd en gedemonstreerd aan individuele prospecten en aan groepen prospecten."],
+   ["Cold outreach tot bij de juiste stakeholder","Bedrijven benaderd met cold e-mails en cold calls om de persoon te bereiken die binnen de organisatie eigenaar was van het probleem."],
+   ["Opvolging van klanten","Demo's opgezet, herinneringen gestuurd en bij klanten gepolst hoe tevreden ze waren."],
+   ["Strategisch sparren met de founder","Geregelde sessies over hoe de markt op bepaalde boodschappen reageerde, wat dat kon betekenen voor Scribewave en waar opportuniteiten lagen."],
+   ["Wat het met mij deed","Ik vond deze agile en hands-on manier van werken heel interessant en ze gaf me energie. Het is de voornaamste reden waarom ik contact opneem met een jong bedrijf als Cavell."]]},
+  {t:"AE · presales & klanten",h:"AE",role:"Consultant Data & AI · sep 2023 tot heden",intro:"Belgisch adviesbureau in data & AI. Strategie- en analyserollen bij klanten, met een groeiend aandeel presales en klantencontact.",items:[
+   ["Een nieuw klantenaanbod, van idee tot verkocht","De opzet geleid van het aanbod rond data- & AI-strategie van AE. Ik pitchte het bij prospecten en interne stakeholders om de boodschap te testen en bij te sturen. Het wordt nu met succes verkocht in meerdere opdrachten."],
+   ["Roundtable voor 20 prioritaire prospecten","Mee een roundtable georganiseerd over het ontwikkelen en uitvoeren van een AI-strategie binnen een organisatie."],
+   ["Bedrijfspodcast over Responsible AI","Deelgenomen aan de podcast van AE, over het thema Responsible AI."],
+   ["Een persoonlijke band met klanten","In elke opdracht hecht ik veel belang aan een persoonlijke band met de klant. Dat zorgt voor openheid en geloofwaardigheid."],
+   ["Klantenopdrachten","AI-analist, AI-strateeg, assessor datagovernance en procesanalist voor klanten als AG Insurance, INEOS, Jan De Nul, D'Ieteren, COPRO en Hospital Logistics."]]},
+  {t:"AE · hive-management",h:"AE Data & AI-hive",role:"Learning & Development en Bench Manager · managementteam · sep 2025 tot heden",intro:"Meer dan een jaar actief in het management van een branch van 60 mensen, waar ik kennisinnovatie coördineer en de benchcapaciteit beheer.",items:[
+   ["Werken over strategische niveaus heen","Strategische richting van het hoger management opnemen en vertalen naar mijn eigen team."],
+   ["De menselijke impact inschatten","Evalueren wat een nieuw initiatief of een strategische beslissing betekent voor de betrokken mensen, en de communicatie daarop afstemmen."],
+   ["Duidelijke verwachtingen, geregelde feedback","Verwachtingen communiceren naar peers, en op vaste momenten feedback geven en krijgen."],
+   ["Inspringen","Flexibel zijn en bijspringen wanneer collega's hulp nodig hebben."]]},
+  {t:"AFC",h:"Academics For Companies",role:"Bestuurslid, Technology Manager, Quality Supervisor · 2020 tot 2025",intro:"Een door studenten geleide organisatie met een omzet van zes cijfers, die de academische wereld en bedrijven verbindt.",items:[
+   ["Raad van bestuur","Drie jaar in het bestuur van de organisatie."],
+   ["Technologieteam","Het technologieteam geleid: data, GDPR en procesoptimalisatie."],
+   ["Kwaliteitssysteem","Een kwaliteitssysteem op basis van ISO ingevoerd."]]}
+ ]},
+ ai:{eye:"AI first", h:"Mijn eigen werk draait op AI.", lead:"Persoonlijke projecten die ik bouw om mijn eigen problemen op te lossen. Ik ben pragmatisch en grijp eerst naar AI, en dat zie je in deze projecten.",
+  live:"Gebouwd", wip:"In opbouw", more:"Meer",
+  cards:[
+  {h:"App voor mijn appartementenzoektocht",p:"Scrapet drie keer per dag vastgoedwebsites en stuurt me meldingen via e-mail.",d:"Ik bouwde ze voor mijn eigen zoektocht, zodat ik de websites niet meer zelf moet nakijken.",w:0},
+  {h:"Dummy datawarehouse voor een ziekenhuis",p:"Een oefen-datawarehouse voor een ziekenhuis om zorgterminologie te leren en tegelijk technisch te groeien.",d:"Door de data te modelleren leer ik hoe een ziekenhuis zijn patiënten, opnames en zorgactiviteiten beschrijft.",w:1},
+  {h:"Meetingbrain",p:"Consolideert en verbetert de context uit al mijn meetingnotities.",d:"Meetings worden getranscribeerd, opgeschoond en opgeslagen in een doorzoekbare kennisbank. Beslissingen en actiepunten blijven weken later terug te vinden. Hetzelfde idee als Cavell gebruik ik dus elke dag, voor mijn eigen meetings.",w:0},
+  {h:"Productiviteitshub",p:"Verzamelt acties uit mijn meetingnotities en andere bronnen op één kanbanbord en pikt er zelf een deel van op.",d:"De hub haalt acties op, consolideert ze en begint aan wat automatisch kan, zoals presentaties maken of berichten opstellen.",w:0}
+ ]},
+ hc:{eye:"Zorg", h:"Dichter bij de zorg.", lead:"De zorg boeit me al jaren, maar ik wilde eerst sectoronafhankelijke vaardigheden opbouwen. Verkopen aan de zorgsector is nieuw voor mij, dus leer ik de sector nu op verschillende manieren kennen.",
+  whye:"Motivatie", whyh:"Waarom zorg", nete:"Netwerk", neth:"Waar je me tegenkomt",
+  why:[
+   ["Master in zorgmanagement","Master Management en Beleid in de Gezondheidszorg aan de KU Leuven, gestart in 2026 naast mijn job. Ik wil begrijpen hoe de zorg georganiseerd, gefinancierd en bestuurd wordt."],
+   ["Een arts in huis","Mijn partner is arts. Onze gesprekken over de operationele realiteit in de zorg hebben deze koerswijziging in gang gezet."],
+   ["Hospital Logistics","Mijn eerste opdracht in een zorgcontext: een nieuw dataplatform en een rapporteringsomgeving voor een zorglogistieke dienstverlener."]],
+  net:[
+   ["Vlerick Alumni Clubs","Momenteel in gesprek om in de stuurgroep van de Vlerick Healthcare Club te zetelen."],
+   ["Wintercircus-events","Tech- en startup-events in Gent."],
+   ["Bits in Bio","Community voor mensen die software bouwen in biotech."]]},
+ how:{eye:"Hoe ik werk", h:"Hoe het is om met mij te werken.", lead:"Jullie waarden zijn kindness, ownership, excellence en pragmatism. Kies een eigenschap om te zien hoe ik werk.",
+  chips:[
+   ["Ownership","Bij Scribewave nam ik de go-to-market van begin tot eind op: de calls, de demo's, de opvolging en de automatisering erachter."],
+   ["Pragmatisch","Ik begin met het eenvoudigste dat werkt en verbeter het zodra mensen het gebruiken."],
+   ["Dicht bij mensen","In mijn klantenopdrachten hecht ik veel belang aan een persoonlijke band met de klant, want dat zorgt voor openheid en geloofwaardigheid. Daarom spreekt customer success me ook zo aan."],
+   ["Kritische blik","Ik stel boodschappen, cijfers en mijn eigen aannames in vraag. De sparringsessies met de founder van Scribewave waren daar een goede oefening voor."],
+   ["Echte teamspeler","Ik werk het best in een team. Als een collega hulp nodig heeft, spring ik bij."],
+   ["Positieve mindset","Bij cold outreach blijven veel mails en telefoontjes onbeantwoord. Ik blijf positief en ga door."],
+   ["Sterke communicatie","Ik organiseerde mee een roundtable, sprak in een podcast, gaf demo's aan groepen prospecten en pitchte voor het management. Ik stem de boodschap af op wie er in de kamer zit."],
+   ["Kan tegen directe feedback","Ik krijg graag directe feedback en ik doe er iets mee. In mijn managementrol geef en krijg ik op vaste momenten feedback."]]},
+ edu:{eye:"Opleiding & talen", h:"Achtergrond.",
+  items:[["2026 tot 2028 · lopend","Master Management en Beleid in de Gezondheidszorg","KU Leuven, naast mijn job."],["2022 tot 2023","Master Business Analytics & AI","Vlerick Business School."],["2017 tot 2022","Master & Bachelor Handelsingenieur","KU Leuven. Major Data Science, minor Mensen & Organisaties."]],
+  langs:[["Nederlands","moedertaal"],["Engels","vlot"],["Frans","basis, ik werk er actief aan"]]},
+ con:{eye:"Contact", h:"Waarom wachten? Laten we praten.", lead:"Ik weet dat er geen vacature openstaat. Toch ga ik graag een kort gesprek aan over waar ik Cavell kan helpen groeien.", li:"LinkedIn"},
+ foot:"december 2026 · Een persoonlijke sollicitatiepagina, niet verbonden aan Cavell. Gemaakt door een mens, versterkt met AI."
+},
+fr:{
+ title:"Alexandre Montrieux · Go-to-Market & Customer Success",
+ nav:["L'adéquation","Expérience","AI first","Santé","Ma façon de travailler"], cta:"Parlons-en",
+ pillb:"CANDIDATURE SPONTANÉE", pill:"Go-to-Market & Customer Success chez Cavell",
+ h1:"Rendre du temps aux soignants.",
+ sub:"J'ai dirigé pendant six mois le go-to-market de Scribewave, une startup belge de transcription par IA, à côté de trois ans de conseil en data & IA chez AE. Depuis 2026, j'étudie aussi le management des soins de santé. J'aimerais aider Cavell à atteindre plus de médecins généralistes, d'infirmiers et d'hôpitaux, et veiller à ce que chacun d'eux gagne vraiment du temps.",
+ cta2:"Voir l'adéquation",
+ tiles:["Go-to-market","Customer success","Santé"], base:"Parcours en data & IA",
+ strip:"Belgique · Néerlandais langue maternelle · Anglais courant · Français en progrès",
+ more:"Voir les preuves", hint:"Cliquez sur une carte pour voir ce qui l'appuie.",
+ fit:{eye:"L'adéquation", h:"Ce que le rôle demanderait, et où je l'ai déjà fait.", lead:"Il n'y a pas de poste ouvert, alors j'ai dressé moi-même la liste de ce qu'un rôle go-to-market et customer success chez Cavell demanderait. Chaque carte met mon expérience en face de l'un de ces besoins.",
+  cards:[
+  {tag:"Même catégorie",h:"J'ai déjà vendu de la transcription par IA",p:"Chez Scribewave, j'ai dirigé pendant six mois le go-to-market d'un produit de transcription par IA.",d:"Je faisais moi-même la prospection, le cold outreach, les démos et le suivi, et je continuais d'appeler et d'écrire jusqu'à atteindre la personne concernée par le problème. J'ai aussi construit l'automatisation derrière, avec une prospection guidée par l'ICP et la rédaction et la relance d'e-mails, le tout relié au CRM. Un logiciel qui écoute et rédige à votre place, je l'ai donc déjà expliqué de nombreuses fois.",s:["Scribewave"]},
+  {tag:"Customer success",h:"Veiller à ce que chaque soignant continue à l'utiliser",p:"Chez Scribewave, je faisais des points de satisfaction avec les clients. Chez AE, le travail client est mon quotidien.",d:"Un cabinet de médecine générale, une équipe infirmière et un hôpital comme l'UZ Gent adoptent Cavell chacun à leur manière. À l'hôpital, le succès dépend aussi de l'équipe IT et de l'intégration avec le dossier patient informatisé. Dans mes missions chez AE, je travaille entre les équipes métier et IT : je traduis les besoins en exigences claires et je gère les parties prenantes des deux côtés. J'accorde beaucoup d'importance au lien personnel avec le client, car il crée de l'ouverture et de la confiance.",s:["Scribewave","AE"]},
+  {tag:"Parties prenantes",h:"Du terrain au comité de direction",p:"J'ai l'habitude de parler avec la direction, l'IT et les équipes opérationnelles, parfois dans la même journée.",d:"J'ai co-organisé une table ronde pour 20 prospects prioritaires sur l'élaboration et l'exécution d'une stratégie IA. Au sein de l'équipe de management du hive Data & IA d'AE, je traduis les orientations de la direction pour ma propre équipe. Ma première mission dans un contexte de soins était une plateforme de données et un environnement de reporting pour Hospital Logistics.",s:["Table ronde AE","Management du hive","Hospital Logistics"]},
+  {tag:"Confiance",h:"Vendre une IA qui doit gagner la confiance",p:"J'ai fait de l'avant-vente chez AE et des démos chez Scribewave. Dans les deux cas, l'acheteur devait d'abord faire confiance à la technologie.",d:"Chez AE, j'ai piloté la mise en place d'une nouvelle offre de stratégie data & IA et je l'ai présentée à des prospects et à des parties prenantes internes, en ajustant le message selon leurs réactions. Elle est aujourd'hui vendue dans plusieurs missions. J'ai participé au podcast d'AE sur l'IA responsable, mis en place un système qualité fondé sur les normes ISO chez Academics For Companies et je travaille dans des environnements où la conformité prime, comme AG Insurance. Expliquer ISO 27001, le RGPD et l'AI Act européen avec des mots simples à un médecin généraliste ou au CIO d'un hôpital, c'est une conversation que j'aimerais avoir.",s:["AE","Podcast AE","AFC","AG Insurance"]},
+  {tag:"Boucle de feedback",h:"Ramener la voix des utilisateurs vers l'équipe produit",p:"J'échangeais régulièrement avec le fondateur de Scribewave sur les réactions du marché et ce qu'elles impliquaient pour nous.",d:"Nous discutions des messages qui fonctionnaient et des nouvelles opportunités qui apparaissaient. J'ai appris à terminer le travail opérationnel tout en gardant du temps pour améliorer le moteur go-to-market. Avec des utilisateurs aussi différents que des généralistes, des infirmiers et des spécialistes hospitaliers, cette boucle compte.",s:["Scribewave"]},
+  {tag:"Santé",h:"Apprendre les soins de santé de près",p:"J'étudie le management des soins de santé et ma partenaire est médecin.",d:"En 2026, j'ai commencé le master en Management et Politique des Soins de Santé à la KU Leuven, en parallèle de mon travail. Ma partenaire est médecin, et j'entends donc beaucoup parler à la maison de la pression quotidienne sur les équipes de soins. Je n'ai pas encore vendu au secteur des soins.",s:["KU Leuven"]}
+ ]},
+ exp:{eye:"Expérience", h:"Où je l'ai appris.", lead:"Choisissez un chapitre et ouvrez les lignes qui vous intéressent.",
+  tabs:[
+  {t:"Scribewave",h:"Scribewave",role:"Go-to-Market Lead (freelance) · déc. 2025 à mai 2026",intro:"Startup belge de transcription par IA. Six mois à la tête du go-to-market, en parallèle de mon travail chez AE.",items:[
+   ["Construction d'un moteur GTM AI-first","Automatisation de la prospection guidée par l'ICP, rédaction et relance d'e-mails, et intégration du flux de communication dans notre CRM."],
+   ["Présentations et démos","Présentation et démonstration du produit à des prospects individuels et à des groupes de prospects."],
+   ["Cold outreach jusqu'au bon interlocuteur","E-mails et appels à froid pour atteindre, dans chaque organisation, la personne concernée par le problème."],
+   ["Suivi des clients","Organisation des démos, envoi des rappels et points de satisfaction avec les clients."],
+   ["Échanges stratégiques avec le fondateur","Des sessions régulières sur la réaction du marché à certains messages, ce que cela pouvait impliquer pour Scribewave et où se situaient les opportunités."],
+   ["Ce que cela m'a apporté","J'ai trouvé cette manière de travailler agile et concrète très intéressante et stimulante. C'est la raison principale pour laquelle je contacte une jeune entreprise comme Cavell."]]},
+  {t:"AE · avant-vente & clients",h:"AE",role:"Consultant Data & IA · sept. 2023 à aujourd'hui",intro:"Cabinet de conseil belge en data & IA. Des rôles de stratégie et d'analyse chez les clients, avec une part croissante d'avant-vente et de contact client.",items:[
+   ["Une nouvelle offre, de l'idée à la vente","J'ai piloté la mise en place de l'offre de stratégie data & IA d'AE. Je l'ai présentée à des prospects et à des parties prenantes internes pour tester et ajuster le message. Elle est aujourd'hui vendue avec succès dans plusieurs missions."],
+   ["Table ronde pour 20 prospects prioritaires","Co-organisation d'une table ronde sur l'élaboration et l'exécution d'une stratégie IA au sein d'une organisation."],
+   ["Podcast d'entreprise sur l'IA responsable","Participation au podcast d'AE, sur le thème de l'IA responsable."],
+   ["Un lien personnel avec les clients","Dans chaque mission, j'accorde beaucoup d'importance au lien personnel avec le client. Cela crée de l'ouverture et de la crédibilité."],
+   ["Missions clients","Analyste IA, stratège IA, évaluateur en gouvernance des données et analyste de processus pour des clients comme AG Insurance, INEOS, Jan De Nul, D'Ieteren, COPRO et Hospital Logistics."]]},
+  {t:"AE · management du hive",h:"Hive Data & IA d'AE",role:"Learning & Development et Bench Manager · équipe de management · sept. 2025 à aujourd'hui",intro:"Plus d'un an de management actif d'une branche de 60 personnes, où je coordonne l'innovation des connaissances et gère la capacité des consultants entre deux missions.",items:[
+   ["Travailler entre les niveaux de stratégie","Recevoir les orientations stratégiques de la direction et les traduire pour ma propre équipe."],
+   ["Mesurer l'impact humain","Évaluer ce qu'une nouvelle initiative ou une décision stratégique signifie pour les personnes concernées, et adapter la communication en conséquence."],
+   ["Attentes claires, feedback régulier","Communiquer les attentes à mes pairs, donner et recevoir du feedback de manière récurrente."],
+   ["Prêter main-forte","Faire preuve de flexibilité et intervenir quand des collègues ont besoin d'aide."]]},
+  {t:"AFC",h:"Academics For Companies",role:"Administrateur, Technology Manager, Quality Supervisor · 2020 à 2025",intro:"Une organisation dirigée par des étudiants, avec un chiffre d'affaires à six chiffres, qui relie le monde académique et les entreprises.",items:[
+   ["Conseil d'administration","Trois ans au conseil d'administration de l'organisation."],
+   ["Équipe technologie","Direction de l'équipe technologie : données, RGPD et optimisation des processus."],
+   ["Système qualité","Mise en place d'un système qualité fondé sur les normes ISO."]]}
+ ]},
+ ai:{eye:"AI first", h:"Mon propre travail tourne à l'IA.", lead:"Des projets personnels que je construis pour résoudre mes propres problèmes. Je suis pragmatique et je pense d'abord à l'IA, et ces projets le montrent.",
+  live:"Construit", wip:"En cours", more:"Plus",
+  cards:[
+  {h:"Application de recherche d'appartement",p:"Parcourt des sites immobiliers trois fois par jour et m'envoie des alertes par e-mail.",d:"Je l'ai construite pour ma propre recherche, afin de ne plus devoir consulter les sites moi-même.",w:0},
+  {h:"Entrepôt de données hospitalier fictif",p:"Un entrepôt de données hospitalier d'exercice pour apprendre la terminologie des soins tout en progressant techniquement.",d:"En modélisant les données, j'apprends comment un hôpital décrit ses patients, ses séjours et ses activités de soins.",w:1},
+  {h:"Meeting brain",p:"Consolide et améliore le contexte de toutes mes notes de réunion.",d:"Les réunions sont transcrites, nettoyées et classées dans une base de connaissances consultable. Les décisions et les actions restent retrouvables des semaines plus tard. J'utilise donc la même idée que Cavell tous les jours, pour mes propres réunions.",w:0},
+  {h:"Hub de productivité",p:"Rassemble les actions de mes notes de réunion et d'autres sources sur un tableau kanban, et en prend une partie en charge lui-même.",d:"Le hub récupère les actions, les consolide et commence celles qu'il peut faire automatiquement, comme créer des présentations ou rédiger des messages.",w:0}
+ ]},
+ hc:{eye:"Santé", h:"Me rapprocher des soins.", lead:"Les soins de santé m'intéressent depuis des années, mais je voulais d'abord acquérir des compétences applicables à tous les secteurs. Vendre au secteur des soins est nouveau pour moi, alors j'apprends maintenant le secteur de plusieurs manières.",
+  whye:"Motivation", whyh:"Pourquoi la santé", nete:"Réseau", neth:"Où me croiser",
+  why:[
+   ["Master en management des soins de santé","Master en Management et Politique des Soins de Santé à la KU Leuven, commencé en 2026 en parallèle de mon travail. Je veux comprendre comment les soins sont organisés, financés et gouvernés."],
+   ["Une médecin à la maison","Ma partenaire est médecin. Nos conversations sur la réalité opérationnelle des soins sont à l'origine de ce changement de cap."],
+   ["Hospital Logistics","Ma première mission dans un contexte de soins : une nouvelle plateforme de données et un environnement de reporting pour un prestataire de logistique hospitalière."]],
+  net:[
+   ["Vlerick Alumni Clubs","Actuellement en discussion pour rejoindre le comité de pilotage du Vlerick Healthcare Club."],
+   ["Événements du Wintercircus","Événements tech et startup à Gand."],
+   ["Bits in Bio","Communauté de personnes qui développent des logiciels dans la biotech."]]},
+ how:{eye:"Ma façon de travailler", h:"Ce que c'est de travailler avec moi.", lead:"Vos valeurs sont la bienveillance, l'ownership, l'excellence et le pragmatisme. Choisissez un trait pour voir comment je travaille.",
+  chips:[
+   ["Ownership","Chez Scribewave, j'ai porté le go-to-market du début à la fin : les appels, les démos, le suivi et l'automatisation derrière."],
+   ["Pragmatique","Je commence par la solution la plus simple qui fonctionne et je l'améliore une fois qu'elle est utilisée."],
+   ["Proche des gens","Dans mes missions, j'accorde beaucoup d'importance au lien personnel avec le client, car il crée de l'ouverture et de la crédibilité. C'est en grande partie pour cela que le customer success m'attire."],
+   ["Esprit critique","Je remets en question les messages, les chiffres et mes propres hypothèses. Les échanges avec le fondateur de Scribewave ont été un bon exercice pour cela."],
+   ["Vrai joueur d'équipe","Je travaille mieux en équipe. Quand un collègue a besoin d'aide, je suis là."],
+   ["État d'esprit positif","En cold outreach, beaucoup d'e-mails et d'appels restent sans réponse. Je reste positif et je continue."],
+   ["Communication solide","J'ai co-organisé une table ronde, participé à un podcast, fait des démos pour des groupes de prospects et présenté au management. J'adapte le message aux personnes présentes."],
+   ["Ouvert au feedback direct","J'apprécie le feedback direct et j'en tiens compte. Dans mon rôle de management, je donne et je reçois du feedback de manière récurrente."]]},
+ edu:{eye:"Formation & langues", h:"Parcours.",
+  items:[["2026 à 2028 · en cours","Master en Management et Politique des Soins de Santé","KU Leuven, en parallèle de mon travail."],["2022 à 2023","Master en Business Analytics & AI","Vlerick Business School."],["2017 à 2022","Master & Bachelor d'ingénieur de gestion","KU Leuven. Majeure Data Science, mineure People & Organisations."]],
+  langs:[["Néerlandais","langue maternelle"],["Anglais","courant"],["Français","niveau de base, j'y travaille activement"]]},
+ con:{eye:"Contact", h:"Pourquoi attendre ? Parlons-en.", lead:"Je sais qu'il n'y a pas de poste ouvert. Je serais tout de même ravi d'avoir une courte conversation sur la manière dont je pourrais aider Cavell à grandir.", li:"LinkedIn"},
+ foot:"décembre 2026 · Une page de candidature personnelle, sans lien avec Cavell. Fait par un humain, augmenté par l'IA. Mon français est encore en progrès : cette version a été relue avec l'aide de l'IA."
+}
+};
+
+var X={
+en:{
+ logos:"Worked and studied at",
+ banner:"Spontaneous application for Go-to-Market & Customer Success at Cavell.", banner2:"No open vacancy, so I made my own case.", bannerl:"See the fit",
+ stats:[["6","months leading go-to-market at an AI transcription startup"],["3+","years of data & AI consulting at AE"],["60","people in AE's Data & AI hive, which I help manage"]],
+ statsh:"In numbers",
+ open:"Show the evidence", close:"Hide",
+ explead:"Pick a chapter.",
+ aih:"Built with AI, for myself.",
+ cuh:"How I work",
+ cul:"Your values are kindness, ownership, excellence and pragmatism. Here is how I work.",
+ eduh:"Background",
+ ctah:"Let's start a conversation.",
+ menu:"Menu", contact:"Contact", lang:"Language"
+},
+nl:{
+ logos:"Gewerkt en gestudeerd bij",
+ banner:"Spontane sollicitatie voor Go-to-Market & Customer Success bij Cavell.", banner2:"Geen vacature open, dus maakte ik zelf mijn case.", bannerl:"Bekijk de match",
+ stats:[["6","maanden go-to-market geleid bij een AI-startup in transcriptie"],["3+","jaar data- & AI-consulting bij AE"],["60","mensen in de Data & AI-hive van AE, die ik mee aanstuur"]],
+ statsh:"In cijfers",
+ open:"Toon de onderbouwing", close:"Verberg",
+ explead:"Kies een hoofdstuk.",
+ aih:"Gebouwd met AI, voor mezelf.",
+ cuh:"Hoe ik werk",
+ cul:"Jullie waarden zijn kindness, ownership, excellence en pragmatism. Zo werk ik.",
+ eduh:"Achtergrond",
+ ctah:"Laten we een gesprek starten.",
+ menu:"Menu", contact:"Contact", lang:"Taal"
+},
+fr:{
+ logos:"Travaillé et étudié chez",
+ banner:"Candidature spontanée pour le poste Go-to-Market & Customer Success chez Cavell.", banner2:"Pas de poste ouvert, alors j'ai préparé mon propre dossier.", bannerl:"Voir l'adéquation",
+ stats:[["6","mois à la tête du go-to-market d'une startup de transcription par IA"],["3+","ans de conseil en data & IA chez AE"],["60","personnes dans le hive Data & IA d'AE, que je contribue à diriger"]],
+ statsh:"En chiffres",
+ open:"Voir les preuves", close:"Masquer",
+ explead:"Choisissez un chapitre.",
+ aih:"Construit avec l'IA, pour moi-même.",
+ cuh:"Ma façon de travailler",
+ cul:"Vos valeurs sont la bienveillance, l'ownership, l'excellence et le pragmatisme. Voici comment je travaille.",
+ eduh:"Parcours",
+ ctah:"Commençons une conversation.",
+ menu:"Menu", contact:"Contact", lang:"Langue"
+}};
+
+var BLOB='<svg class="blob" viewBox="0 0 420 340" aria-hidden="true"><path fill="#e4e23c" d="M318 22c62 20 108 90 96 160s-60 140-140 150S120 300 70 258 2 150 40 92 256 2 318 22z"/></svg>';
+var IDS=["fit","experience","ai","healthcare","how"];
+var S={lang:"en",fit:{},ai:{},tab:0,print:false};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function eb(t){return '<div class="eyebrow"><span class="dia"></span>'+esc(t)+'</div>'}
+function det(h){return '<div class="detail"><div>'+h+'</div></div>'}
+function items(rows,plain){return '<div class="list'+(plain?' plain':'')+'">'+rows.map(function(r){return '<div class="item"><h4>'+esc(r[0])+'</h4><p>'+esc(r[1])+'</p></div>'}).join("")+'</div>'}
+
+function render(){
+ var c=C[S.lang], x=X[S.lang];
+ document.documentElement.lang=S.lang; document.title=c.title;
+ document.getElementById("links").innerHTML=c.nav.map(function(n,i){return '<a href="#'+IDS[i]+'">'+esc(n)+'</a>'}).join("");
+ document.getElementById("navcta").textContent=c.cta;
+ 
+ [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",b.dataset.l===S.lang)});
+ var h='';
+ // hero
+ h+='<div class="hero" id="top">'+BLOB+'<div class="wrap"><div><div class="kick"><span class="dia"></span>'+esc(c.pillb)+' · '+esc(c.pill)+'</div><h1>'+esc(c.h1)+'</h1><p class="sub">'+esc(c.sub)+'</p><div class="cta"><a class="btn" href="#fit">'+esc(c.cta2)+'</a><a class="btn w" href="#contact">'+esc(c.cta)+'</a></div></div><div class="portrait"><span class="ring"></span><img src="'+PHOTO+'" alt="Alexandre Montrieux"></div></div></div>';
+ // logos + banner
+ h+='<div class="logos"><div class="wrap"><small>'+esc(x.logos)+'</small>'+["Scribewave","AE","KU Leuven","Vlerick"].map(function(l){return '<span class="l">'+l+'</span>'}).join("")+'</div></div>';
+ 
+ // fit
+ h+='<section id="fit"><div class="wrap">'+eb(c.fit.eye)+'<h2>'+esc(c.fit.h)+'</h2><p class="lead">'+esc(c.fit.lead)+'</p><div class="grid">'+c.fit.cards.map(function(k,i){var o=!!S.fit[i];return '<div class="feat'+(o?' open':'')+'"><span class="tag"><span class="dia"></span>'+esc(k.tag)+'</span><h3>'+esc(k.h)+'</h3><p>'+esc(k.p)+'</p>'+det('<p>'+esc(k.d)+'</p><span class="src">'+k.s.map(function(s){return '<span>'+esc(s)+'</span>'}).join("")+'</span>')+'<button class="tog" data-fit="'+i+'" aria-expanded="'+o+'">'+esc(o?x.close:x.open)+' '+(o?'−':'+')+'</button></div>'}).join("")+'</div></div></section>';
+ // stats
+ h+='<div class="stats"><div class="wrap">'+eb(x.statsh)+'<div class="row">'+x.stats.map(function(s){return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join("")+'</div></div></div>';
+ // experience (culture layout)
+ var t=c.exp.tabs[S.tab];
+ h+='<section id="experience"><div class="wrap cult"><div class="left">'+eb(c.exp.eye)+'<h2>'+esc(c.exp.h)+'</h2><p class="lead">'+esc(x.explead)+'</p><div class="vtabs" role="tablist">'+c.exp.tabs.map(function(k,i){return '<button role="tab" data-tab="'+i+'" aria-selected="'+(S.tab===i)+'"><span class="dia"></span>'+esc(k.t)+'</button>'}).join("")+'</div></div><div role="tabpanel">'+(S.print?c.exp.tabs:[t]).map(function(t,i){return '<div'+(i?' style="margin-top:44px"':'')+'><div class="role">'+esc(t.h)+'</div><div class="rolem">'+esc(t.role)+'</div><p class="intro">'+esc(t.intro)+'</p>'+items(t.items)+'</div>'}).join("")+'</div></div></section>';
+ // ai
+ h+='<section id="ai" class="dark"><div class="wrap">'+eb(c.ai.eye)+'<h2>'+esc(c.ai.h)+'</h2><p class="lead">'+esc(c.ai.lead)+'</p><div class="ai">'+c.ai.cards.map(function(k,i){var o=!!S.ai[i];return '<div class="aic'+(o?' open':'')+'"><span class="badge'+(k.w?' o':'')+'">'+esc(k.w?c.ai.wip:c.ai.live)+'</span><h3>'+esc(k.h)+'</h3><p>'+esc(k.p)+'</p>'+det('<p>'+esc(k.d)+'</p>')+'<button class="tog" data-ai="'+i+'" aria-expanded="'+o+'">'+esc(o?x.close:c.ai.more)+' '+(o?'−':'+')+'</button></div>'}).join("")+'</div></div></section>';
+ // healthcare
+ h+='<section id="healthcare"><div class="wrap cult"><div class="left">'+eb(c.hc.eye)+'<h2>'+esc(c.hc.h)+'</h2><p class="lead">'+esc(c.hc.lead)+'</p></div><div><div class="role">'+esc(c.hc.whyh)+'</div>'+items(c.hc.why)+'<div class="sub2">'+esc(c.hc.neth)+'</div>'+items(c.hc.net)+'</div></div></section>';
+ // how (exactly like Cavell's culture block)
+ h+='<section id="how" style="padding-top:20px"><div class="wrap cult"><div class="left"><h2>'+esc(x.cuh)+'</h2><p class="lead">'+esc(x.cul)+'</p></div><div>'+items(c.how.chips,true)+'</div></div></section>';
+ // education
+ h+='<section id="background" style="padding-top:20px"><div class="wrap">'+eb(c.edu.eye)+'<h2>'+esc(x.eduh)+'</h2><div class="edu">'+c.edu.items.map(function(r){return '<div class="educ"><div class="yr">'+esc(r[0])+'</div><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p></div>'}).join("")+'</div><div class="langs">'+c.edu.langs.map(function(r){return '<span>'+esc(r[0])+' <em>· '+esc(r[1])+'</em></span>'}).join("")+'</div></div></section>';
+ // closing
+ h+='<section id="contact" class="close">'+BLOB+'<div class="wrap" style="position:relative;z-index:2"><h2>'+esc(x.ctah)+'</h2><p class="lead">'+esc(c.con.lead)+'</p><div class="cta"><a class="btn w" href="mailto:'+MAIL+'">'+MAIL+'</a><a class="btn" href="tel:'+TEL.replace(/ /g,"")+'">'+TEL+'</a><a class="btn" href="'+LI+'" target="_blank" rel="noopener">'+esc(c.con.li)+' ↗</a></div></div></section>';
+ document.getElementById("app").innerHTML=h;
+ // footer
+ document.getElementById("footer").innerHTML='<div class="wrap"><div class="fgrid"><div><a class="brand" href="#top"><span class="dia"></span>alexandre</a><p style="margin:0;max-width:36ch">'+esc(c.pill)+'</p></div><div><h5>'+esc(x.menu)+'</h5><ul>'+c.nav.map(function(n,i){return '<li><a href="#'+IDS[i]+'">'+esc(n)+'</a></li>'}).join("")+'</ul></div><div><h5>'+esc(x.contact)+'</h5><ul><li><a href="mailto:'+MAIL+'">'+MAIL+'</a></li><li><a href="tel:'+TEL.replace(/ /g,"")+'">'+TEL+'</a></li><li><a href="'+LI+'" target="_blank" rel="noopener">LinkedIn</a></li></ul></div></div><div class="fnote">'+esc(c.foot)+'</div></div>';
+}
+
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button"); if(!b) return; var d=b.dataset, y=window.scrollY;
+ if(d.l){S.lang=d.l; try{localStorage.setItem("cv-lang-cavell",d.l)}catch(_){}; try{history.replaceState(null,"","?lang="+d.l+location.hash)}catch(_){}}
+ else if(d.fit!==undefined){S.fit[d.fit]=!S.fit[d.fit]}
+ else if(d.ai!==undefined){S.ai[d.ai]=!S.ai[d.ai]}
+ else if(d.tab!==undefined){S.tab=+d.tab}
+ else return;
+ render(); window.scrollTo(0,y);
+});
+window.addEventListener("afterprint",function(){S.print=false;render()});
+window.addEventListener("beforeprint",function(){S.print=true;var c=C[S.lang];c.fit.cards.forEach(function(_,i){S.fit[i]=true});c.ai.cards.forEach(function(_,i){S.ai[i]=true});render()});
+(function(){
+ var l=null; try{l=new URLSearchParams(location.search).get("lang")}catch(_){}
+ if(!C[l]){try{l=localStorage.getItem("cv-lang-cavell")}catch(_){}}
+ S.lang=C[l]?l:"en"; render();
+})();
+</script>
+</body>
+</html>
